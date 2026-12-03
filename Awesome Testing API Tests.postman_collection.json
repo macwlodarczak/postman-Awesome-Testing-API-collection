@@ -110,6 +110,20 @@
         },
         {
           "name": "/users/refresh - Refresh Token - returns fresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"TOKEN\", pm.response.json().token);",
+                  "pm.collectionVariables.set(\"refreshTOKEN\", pm.response.json().refreshToken);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -139,9 +153,9 @@
               }
             },
             "url": {
-              "raw": "{{hostUrl}}/users/refresh",
+              "raw": "{{hostURL}}/users/refresh",
               "host": [
-                "{{hostUrl}}"
+                "{{hostURL}}"
               ],
               "path": [
                 "users",
@@ -278,27 +292,17 @@
                   "    pm.expect(responseData.items).to.exist.and.to.be.an('array').and.to.satisfy(items => items.length === 0);",
                   "",
                   "});",
-                  "    pm.test(\"dsad\", function() {",
-                  "        if (pm.response.json().items.length === 0) {",
-                  "        // pm.execution.runRequest(\"21524165-117591bc-cf78-4e9d-bd09-bd912158cd53\")",
-                  "        console.log(\"Cart items == 0\");",
-                  "    }",
-                  "    });",
+                  "    // pm.test(\"tst\", function() {",
+                  "    //     if (pm.response.json().items.length === 0) {",
+                  "    //     pm.execution.runRequest(\"21524165-117591bc-cf78-4e9d-bd09-bd912158cd53\")",
+                  "    //     console.log(\"Cart items == 0\");",
+                  "    // }",
+                  "    // });",
                   ""
                 ],
                 "type": "text/javascript",
                 "packages": {},
-                "requests": {
-                  "21524165-117591bc-cf78-4e9d-bd09-bd912158cd53": {
-                    "workspace": "8a22e67d-9889-46d8-b8aa-9ad2f5663553",
-                    "collection": "21524165-40112015-c83a-483c-9969-e662e2b3c814",
-                    "location": [
-                      "[client] addProductToEmptyCartAfterLogin",
-                      "utils",
-                      "clearCart"
-                    ]
-                  }
-                }
+                "requests": {}
               }
             }
           ],
@@ -316,9 +320,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{appUrl}}/cart",
+              "raw": "{{hostURL}}/cart",
               "host": [
-                "{{appUrl}}"
+                "{{hostURL}}"
               ],
               "path": [
                 "cart"
@@ -343,9 +347,9 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{globalAppUrl}}/cart",
+              "raw": "{{hostURL}}/cart",
               "host": [
-                "{{globalAppUrl}}"
+                "{{hostURL}}"
               ],
               "path": [
                 "cart"
@@ -367,7 +371,7 @@
               "script": {
                 "exec": [
                   "try {",
-                  "    const response = await pm.execution.runRequest(\"21524165-964d41f4-0786-4c7b-934e-8a994580312c\");",
+                  "    const response = pm.execution.runRequest(\"21524165-964d41f4-0786-4c7b-934e-8a994580312c\");",
                   "",
                   "    console.log(response.json());",
                   "} catch (err) {",
@@ -376,16 +380,7 @@
                 ],
                 "type": "text/javascript",
                 "packages": {},
-                "requests": {
-                  "21524165-964d41f4-0786-4c7b-934e-8a994580312c": {
-                    "workspace": "8a22e67d-9889-46d8-b8aa-9ad2f5663553",
-                    "collection": "21524165-3ff1d2b9-e2f9-4085-b475-8a7135445280",
-                    "location": [
-                      "addProductTest",
-                      "generate_Token"
-                    ]
-                  }
-                }
+                "requests": {}
               }
             }
           ],
@@ -410,9 +405,9 @@
               }
             ],
             "url": {
-              "raw": "{{globalAppUrl}}/users",
+              "raw": "{{hostURL}}/users",
               "host": [
-                "{{globalAppUrl}}"
+                "{{hostURL}}"
               ],
               "path": [
                 "users"
@@ -488,7 +483,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"marekTestowy\",\n  \"email\": \"marek.test@testowy.com\",\n  \"password\": \"aladeen123\",\n  \"firstName\": \"Marek\",\n  \"lastName\": \"Testowy\"\n}",
+              "raw": "{\n  \"username\": \"testowyMarek\",\n  \"email\": \"marek.test@testowy.com\",\n  \"password\": \"aladeen123\",\n  \"firstName\": \"Marek\",\n  \"lastName\": \"Testowy\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -496,9 +491,9 @@
               }
             },
             "url": {
-              "raw": "{{urlproxmox}}/users/signup",
+              "raw": "{{hostURL}}/users/signup",
               "host": [
-                "{{urlproxmox}}"
+                "{{hostURL}}"
               ],
               "path": [
                 "users",
@@ -510,9 +505,52 @@
         },
         {
           "name": "/users/me - Get current user info - returns account details",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.execution.runRequest(\"21524165-964d41f4-0786-4c7b-934e-8a994580312c\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {
+                  "21524165-964d41f4-0786-4c7b-934e-8a994580312c": {
+                    "workspace": "8a22e67d-9889-46d8-b8aa-9ad2f5663553",
+                    "collection": "21524165-fb5af096-5816-449c-b9f9-87e032929f67",
+                    "location": [
+                      "Shop API Tests",
+                      "Authentication",
+                      "/users/signing - Authenticate user - returns JWT Token"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
-            "header": []
+            "header": [],
+            "url": {
+              "raw": "{{hostURL}}/users/me",
+              "host": [
+                "{{hostURL}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
           },
           "response": []
         }
