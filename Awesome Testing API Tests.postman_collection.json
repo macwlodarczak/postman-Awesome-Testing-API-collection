@@ -428,26 +428,13 @@
               "listen": "prerequest",
               "script": {
                 "exec": [
-                  "pm.environment.set('username', 'client');",
-                  "pm.environment.set('password', 'client');",
-                  "",
                   "pm.execution.runRequest(\"21524165-964d41f4-0786-4c7b-934e-8a994580312c\");",
                   "",
                   ""
                 ],
                 "type": "text/javascript",
                 "packages": {},
-                "requests": {
-                  "21524165-964d41f4-0786-4c7b-934e-8a994580312c": {
-                    "workspace": "8a22e67d-9889-46d8-b8aa-9ad2f5663553",
-                    "collection": "21524165-fb5af096-5816-449c-b9f9-87e032929f67",
-                    "location": [
-                      "Shop API Tests",
-                      "Authentication",
-                      "/users/signing - Authenticate user - returns JWT Token"
-                    ]
-                  }
-                }
+                "requests": {}
               }
             },
             {
@@ -458,11 +445,9 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "// Fixing the syntax error for setting collection variables",
-                  "// pm.collectionVariables.set(\"username\", pm.environment.get(\"client_username\"));",
-                  "// pm.collectionVariables.set(\"password\", pm.environment.get(\"client_password\"));",
-                  "pm.environment.set('username', '');",
-                  "pm.environment.set('password', '');"
+                  "pm.test(\"Response body contains the correct username\", function () {",
+                  "    pm.expect(pm.response.json().username).to.eql(pm.environment.get('username'));",
+                  "    });"
                 ],
                 "type": "text/javascript",
                 "packages": {},
